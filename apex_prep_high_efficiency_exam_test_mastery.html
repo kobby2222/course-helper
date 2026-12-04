@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX PREP | Zero-Waste Exam, SAT, PSAT & SOL Mastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for distraction-free focus */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.5);
+        }
+
+        /* 3D Flip Card Utility for Flashcards */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Subtle pulse animation for loading */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-shimmer {
+            background: linear-gradient(90deg, rgba(99,102,241,0.08) 25%, rgba(99,102,241,0.2) 50%, rgba(99,102,241,0.08) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.8s infinite linear;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+
+    <!-- Top Navigation Bar (Minimalist & Action-Focused) -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('setup')">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                    <i class="fa-solid fa-bolt text-base"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight">APEX<span class="text-indigo-500">PREP</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">Zero-Waste Engine</span>
+                </div>
+            </div>
+
+            <!-- Primary Mode Navigation Pills -->
+            <nav class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 overflow-x-auto max-w-full">
+                <button id="nav-setup" onclick="switchTab('setup')" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Setup & Snap</span>
+                </button>
+                <button id="nav-quiz" onclick="switchTab('quiz')" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Practice Test</span>
+                </button>
+                <button id="nav-flashcards" onclick="switchTab('flashcards')" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i class="fa-solid fa-clone"></i>
+                    <span>Flashcards</span>
+                </button>
+                <button id="nav-cheatsheet" onclick="switchTab('cheatsheet')" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>1-Page Guide</span>
+                </button>
+            </nav>
+
+            <!-- Right Controls: Mastery Stats & Theme Toggle -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleStatsModal()" title="View Mastery Analytics" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold transition-colors">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span id="header-accuracy">0% Mastery</span>
+                </button>
+                <button onclick="openAdminPortal()" title="Admin Portal" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-500/15 hover:text-indigo-500 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-colors">
+                    <i class="fa-solid fa-shield-halved text-indigo-500"></i>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors">
+                    <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Admin Announcement & Exam Countdown Banner -->
+    <div id="live-announcement-bar" class="hidden bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 text-white text-xs sm:text-sm py-2 px-4 border-b border-indigo-400/30">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-medium">
+                <span class="px-2 py-0.5 rounded-md bg-white/20 text-[10px] font-extrabold uppercase tracking-wider">Notice</span>
+                <span id="live-announcement-text"></span>
+            </div>
+            <div id="live-countdown-badge" class="hidden items-center gap-1.5 font-mono text-xs font-bold bg-slate-950/30 px-2.5 py-0.5 rounded-lg">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span id="live-countdown-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Non-Blocking Toast / Notification Banner -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: SETUP & SNAP-TO-QUIZ HUB                           -->
+        <!-- ========================================================= -->
+        <section id="tab-setup" class="space-y-6">
+            <!-- Hero Banner (Compact & Purposeful) -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Target Your Exam. Eliminate Wasted Time.</h1>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Select your exam standard & subject, or snap a photo of your class notes to generate instant test questions.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="toggleStatsModal()" class="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span id="mobile-accuracy">0% Mastery</span>
+                    </button>
+                    <button onclick="loadDemoNotesPreset()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1 text-indigo-500"></i> Try Sample Notes
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two-Column Core Configuration Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- LEFT COLUMN: Exam Standard & Subject Configuration (7 cols) -->
+                <div class="lg:col-span-7 space-y-6 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xs font-bold">1</span>
+                            Exam Standard & Subject
+                        </h2>
+                        <span class="text-xs font-medium text-slate-500">Tailors question rigor & style</span>
+                    </div>
+
+                    <!-- Exam Type Selector Pills -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Target Exam Format</label>
+                        <div id="exam-type-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <button type="button" onclick="selectExamType('SAT')" data-exam="SAT" class="exam-btn active-exam px-3 py-2.5 rounded-xl border text-left transition-all bg-indigo-600 text-white border-indigo-600 shadow-sm">
+                                <div class="font-bold text-sm">Digital SAT</div>
+                                <div class="text-[11px] opacity-85">College Board Rigor</div>
+                            </button>
+                            <button type="button" onclick="selectExamType('PSAT/NMSQT')" data-exam="PSAT/NMSQT" class="exam-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-indigo-500/50 text-left transition-all">
+                                <div class="font-bold text-sm">PSAT / NMSQT</div>
+                                <div class="text-[11px] text-slate-500">National Merit Prep</div>
+                            </button>
+                            <button type="button" onclick="selectExamType('Virginia SOL')" data-exam="Virginia SOL" class="exam-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-indigo-500/50 text-left transition-all">
+                                <div class="font-bold text-sm">Virginia SOL</div>
+                                <div class="text-[11px] text-slate-500">Standards of Learning</div>
+                            </button>
+                            <button type="button" onclick="selectExamType('AP Exam')" data-exam="AP Exam" class="exam-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-indigo-500/50 text-left transition-all">
+                                <div class="font-bold text-sm">AP Exam</div>
+                                <div class="text-[11px] text-slate-500">College-Level Depth</div>
+                            </button>
+                            <button type="button" onclick="selectExamType('Classroom Quiz')" data-exam="Classroom Quiz" class="exam-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-indigo-500/50 text-left transition-all">
+                                <div class="font-bold text-sm">Class Quiz</div>
+                                <div class="text-[11px] text-slate-500">Fast Recall & Check</div>
+                            </button>
+                            <button type="button" onclick="selectExamType('Final / Midterm')" data-exam="Final / Midterm" class="exam-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-indigo-500/50 text-left transition-all">
+                                <div class="font-bold text-sm">Final Exam</div>
+                                <div class="text-[11px] text-slate-500">Cumulative Review</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Subject Category & Specific Subject Dropdown + Custom Topic -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="subject-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Subject Area</label>
+                            <select id="subject-select" onchange="updateTopicPlaceholder()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <optgroup label="Mathematics">
+                                    <option value="Algebra 1 & 2">Algebra 1 & 2</option>
+                                    <option value="Geometry & Trigonometry">Geometry & Trigonometry</option>
+                                    <option value="SAT/PSAT Math (Heart of Algebra & Adv Math)">SAT/PSAT Math (All Domains)</option>
+                                    <option value="Pre-Calculus & Calculus">Pre-Calculus & Calculus</option>
+                                    <option value="Statistics & Probability">Statistics & Probability</option>
+                                </optgroup>
+                                <optgroup label="English & Reading/Writing">
+                                    <option value="SAT/PSAT Reading & Writing">SAT/PSAT Reading & Writing</option>
+                                    <option value="English Literature & Composition">English Literature & Composition</option>
+                                    <option value="Grammar, Rhetoric & Vocabulary">Grammar, Rhetoric & Vocabulary</option>
+                                </optgroup>
+                                <optgroup label="Sciences">
+                                    <option value="Biology (SOL / AP)">Biology</option>
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Physics">Physics</option>
+                                    <option value="Earth & Environmental Science">Earth & Environmental Science</option>
+                                </optgroup>
+                                <optgroup label="History & Social Studies">
+                                    <option value="US & Virginia History">US & Virginia History</option>
+                                    <option value="World History & Geography">World History & Geography</option>
+                                    <option value="Civics, Government & Economics">Civics, Government & Economics</option>
+                                    <option value="Psychology">Psychology</option>
+                                </optgroup>
+                                <optgroup label="World Languages & CS">
+                                    <option value="Spanish">Spanish</option>
+                                    <option value="French">French</option>
+                                    <option value="Computer Science (Python / Java / Principles)">Computer Science</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="topic-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Specific Unit / Concept (Optional)</label>
+                            <input type="text" id="topic-input" placeholder="e.g., Quadratic equations, Linear systems..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Session Settings: Question Count, Pacing & Difficulty -->
+                    <div class="grid grid-cols-3 gap-3 pt-1">
+                        <div>
+                            <label for="question-count" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Questions</label>
+                            <select id="question-count" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="3">3 (Quick Drill)</option>
+                                <option value="5" selected>5 (Standard)</option>
+                                <option value="10">10 (Mini-Exam)</option>
+                                <option value="15">15 (Full Section)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="difficulty-select" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Difficulty</label>
+                            <select id="difficulty-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Foundational">Foundational</option>
+                                <option value="Exam-Standard" selected>Exam-Standard</option>
+                                <option value="Hard / 700+ Level">Hard / 700+ Level</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="timer-mode" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Pacing</label>
+                            <select id="timer-mode" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="untimed">Untimed Mastery</option>
+                                <option value="timed">Exam Timer (75s/Q)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Snap-to-Quiz Camera & Notes Input (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-base font-bold flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-violet-500/10 text-violet-500 flex items-center justify-center text-xs font-bold">2</span>
+                                Snap Notes to Quiz
+                            </h2>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400">Vision AI Ready</span>
+                        </div>
+
+                        <!-- Hidden File Inputs for Camera & Gallery Upload -->
+                        <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)">
+                        <input type="file" id="file-input" accept="image/png, image/jpeg, image/webp" class="hidden" onchange="handleImageUpload(event)">
+
+                        <!-- Camera / Upload Action Buttons -->
+                        <div id="upload-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-4 text-center bg-slate-50/70 dark:bg-slate-950/50 hover:border-indigo-500/60 transition-colors">
+                            <div id="image-preview-wrapper" class="hidden mb-3 relative group">
+                                <img id="notes-image-preview" src="" alt="Uploaded study notes preview" class="max-h-44 mx-auto rounded-xl object-contain border border-slate-200 dark:border-slate-700 shadow-sm">
+                                <button type="button" onclick="clearUploadedImage()" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold transition-colors">
+                                    <i class="fa-solid fa-trash-can"></i> Remove Photo
+                                </button>
+                            </div>
+
+                            <div id="upload-prompt-content" class="space-y-3 py-1">
+                                <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mx-auto text-lg">
+                                    <i class="fa-solid fa-camera-retro"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold">Have class notes, a worksheet, or textbook page?</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Take a picture or upload an image to turn it into a test.</p>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                                    <button type="button" onclick="document.getElementById('camera-input').click()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition-all active:scale-95">
+                                        <i class="fa-solid fa-camera"></i> Take Photo
+                                    </button>
+                                    <button type="button" onclick="document.getElementById('file-input').click()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95">
+                                        <i class="fa-solid fa-upload"></i> Upload Image
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Optional Text Notes Paste Area -->
+                        <div class="mt-3">
+                            <label for="notes-text-input" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Or Paste Study Notes / Text (Optional)</label>
+                            <textarea id="notes-text-input" rows="3" placeholder="Paste definitions, formulas, reading passages, or bullet points here..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Launch Bar -->
+                    <div class="pt-2 space-y-2">
+                        <button type="button" onclick="generateStudySession('quiz')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Generate Practice Test Now</span>
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="generateStudySession('flashcards')" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-clone text-indigo-500"></i>
+                                <span>Active Flashcards</span>
+                            </button>
+                            <button type="button" onclick="generateStudySession('cheatsheet')" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-file-lines text-emerald-500"></i>
+                                <span>1-Page Study Guide</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- LOADING STATE OVERLAY (Clean, Informative, Zero-Clutter)  -->
+        <!-- ========================================================= -->
+        <section id="loading-panel" class="hidden py-16 px-4 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mx-auto text-2xl animate-bounce">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <div class="space-y-1 max-w-md mx-auto">
+                <h3 id="loading-title" class="text-lg font-bold">Synthesizing High-Yield Questions...</h3>
+                <p id="loading-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Analyzing exam standards, eliminating fluff, and crafting step-by-step rationales.</p>
+            </div>
+            <div class="max-w-xs mx-auto h-2 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+                <div class="h-full w-full animate-shimmer bg-indigo-500"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: ADAPTIVE PRACTICE TEST & EXAM SIMULATOR            -->
+        <!-- ========================================================= -->
+        <section id="tab-quiz" class="hidden space-y-5">
+            <!-- Empty State if no quiz generated yet -->
+            <div id="quiz-empty-state" class="text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mx-auto text-xl mb-3">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h3 class="text-base font-bold">No Active Practice Test Yet</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">Configure your exam subject or snap a photo of your notes in the Setup tab to start a targeted practice session.</p>
+                <button onclick="switchTab('setup')" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+                    Go to Setup & Snap
+                </button>
+            </div>
+
+            <!-- Active Quiz Workspace -->
+            <div id="quiz-workspace" class="hidden space-y-5">
+                <!-- Quiz Top Status Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 px-5 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-badge-exam" class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">SAT</span>
+                        <span id="quiz-badge-subject" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 truncate max-w-[180px] sm:max-w-xs">Algebra</span>
+                        <span id="quiz-mode-pill" class="hidden px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 text-[11px] font-semibold">Instant Practice Mode</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <!-- Timer Display -->
+                        <div id="quiz-timer-box" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="quiz-timer-display">05:00</span>
+                        </div>
+                        <!-- Question Progress Counter -->
+                        <div class="text-xs sm:text-sm font-bold">
+                            Question <span id="q-current-num" class="text-indigo-500">1</span> of <span id="q-total-num">5</span>
+                        </div>
+                        <!-- Score Pill -->
+                        <div class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                            Score: <span id="q-score-num">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 20%"></div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                    <!-- Concept Tag & Hint Button -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="q-concept-tag" class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                            Concept: Linear Systems
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-hint" onclick="toggleHint()" class="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                <i class="fa-regular fa-lightbulb"></i>
+                                <span>Quick Hint</span>
+                            </button>
+                            <button id="btn-similar" onclick="generateSimilarQuestion()" class="px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold flex items-center gap-1.5 transition-colors" title="Drill a similar question on this exact concept">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span class="hidden sm:inline">Drill Similar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Passage / Context Box -->
+                    <div id="q-passage-box" class="hidden p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border-l-4 border-indigo-500 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300 font-serif"></div>
+
+                    <!-- Question Stem -->
+                    <div id="q-stem" class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-white"></div>
+
+                    <!-- Hint Box (Collapsible) -->
+                    <div id="q-hint-box" class="hidden p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-800 dark:text-amber-300 flex items-start gap-2.5">
+                        <i class="fa-solid fa-lightbulb mt-0.5 text-amber-500"></i>
+                        <div id="q-hint-text"></div>
+                    </div>
+
+                    <!-- Answer Choices Container -->
+                    <div id="q-options-list" class="space-y-3"></div>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Pro tip: Press keys <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1-4</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">A-D</kbd> to answer fast.</p>
+
+                    <!-- Instant Zero-Fluff Explanation Box (Appears after answering) -->
+                    <div id="q-explanation-box" class="hidden p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span id="q-result-badge" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg"></span>
+                            <button onclick="explainEvenSimpler()" id="btn-eli5" class="text-xs font-semibold text-indigo-500 hover:text-indigo-400 flex items-center gap-1">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Explain Even Simpler
+                            </button>
+                        </div>
+                        <div id="q-explanation-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-2"></div>
+                        <div id="q-eli5-box" class="hidden p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs sm:text-sm text-indigo-900 dark:text-indigo-200"></div>
+                    </div>
+
+                    <!-- Navigation Footer -->
+                    <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+                        <button id="btn-prev-q" onclick="navigateQuestion(-1)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Previous
+                        </button>
+                        <button id="btn-next-q" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                            Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Summary / Results Screen -->
+            <div id="quiz-results-panel" class="hidden bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-6">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto text-3xl">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-extrabold">Session Complete!</h2>
+                    <p id="results-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Here is your high-yield diagnostic breakdown.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <div id="res-score-pct" class="text-2xl font-extrabold text-indigo-500">80%</div>
+                        <div class="text-[11px] font-semibold uppercase text-slate-500 mt-0.5">Accuracy</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <div id="res-correct-count" class="text-2xl font-extrabold text-emerald-500">4/5</div>
+                        <div class="text-[11px] font-semibold uppercase text-slate-500 mt-0.5">Correct</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <div id="res-time-taken" class="text-2xl font-extrabold text-amber-500">02:14</div>
+                        <div class="text-[11px] font-semibold uppercase text-slate-500 mt-0.5">Time</div>
+                    </div>
+                </div>
+
+                <div id="weak-spots-container" class="max-w-lg mx-auto text-left p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20 hidden">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-rose-500 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-crosshairs"></i> Targeted Weak Spots to Drill
+                    </h4>
+                    <ul id="weak-spots-list" class="text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300"></ul>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="drillWeakSpots()" id="btn-drill-weak" class="hidden px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                        <i class="fa-solid fa-bolt mr-1.5"></i> Drill Missed Concepts
+                    </button>
+                    <button onclick="generateStudySession('quiz')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i> New Question Set
+                    </button>
+                    <button onclick="switchTab('setup')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition-all">
+                        Change Topic / Notes
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: ACTIVE RECALL FLASHCARDS                           -->
+        <!-- ========================================================= -->
+        <section id="tab-flashcards" class="hidden space-y-6">
+            <div id="fc-empty-state" class="text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mx-auto text-xl mb-3">
+                    <i class="fa-solid fa-clone"></i>
+                </div>
+                <h3 class="text-base font-bold">No Flashcard Deck Generated Yet</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">Generate rapid-fire active recall flashcards from any SAT/PSAT/SOL topic or your snapped notes.</p>
+                <button onclick="generateStudySession('flashcards')" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+                    Generate Deck From Current Setup
+                </button>
+            </div>
+
+            <div id="fc-workspace" class="hidden max-w-2xl mx-auto space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <span class="text-xs sm:text-sm font-bold">Card <span id="fc-index" class="text-indigo-500">1</span> of <span id="fc-total">8</span></span>
+                    <span id="fc-mastery-tally" class="text-xs font-semibold text-emerald-500">Known: 0 • Learning: 0</span>
+                    <button onclick="generateStudySession('flashcards')" class="text-xs font-semibold text-indigo-500 hover:underline">Regenerate</button>
+                </div>
+
+                <!-- Interactive Flip Card -->
+                <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none h-72 sm:h-80 w-full">
+                    <div id="fc-card-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-200 dark:border-slate-800 shadow-md p-6 sm:p-10 flex flex-col items-center justify-center text-center">
+                            <span id="fc-status-badge" class="text-[11px] font-bold uppercase tracking-widest text-indigo-500 mb-3">Term / Question</span>
+                            <div id="fc-front-text" class="text-lg sm:text-2xl font-bold leading-snug"></div>
+                            <span class="mt-6 text-xs text-slate-400 flex items-center gap-1.5"><i class="fa-solid fa-hand-pointer"></i> Tap or press Space to reveal answer</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigo-950 text-white rounded-3xl border-2 border-indigo-500/40 shadow-md p-6 sm:p-10 flex flex-col items-center justify-center text-center">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-300 mb-3">High-Yield Answer & Hook</span>
+                            <div id="fc-back-text" class="text-base sm:text-xl font-medium leading-relaxed"></div>
+                            <div id="fc-memory-hook" class="mt-4 px-3 py-1.5 rounded-xl bg-white/10 text-indigo-200 text-xs font-medium"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard Controls: Know It / Still Learning + Navigation -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="markFlashcardStatus('learning')" class="py-2.5 px-4 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/25 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-rotate-left"></i> Still Learning
+                    </button>
+                    <button onclick="markFlashcardStatus('known')" class="py-2.5 px-4 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                <!-- Flashcard Controls -->
+                <div class="flex items-center justify-between gap-3">
+                    <button onclick="navigateFlashcard(-1)" class="flex-1 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-xs sm:text-sm transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Prev Card
+                    </button>
+                    <button onclick="markFlashcardReview()" class="px-4 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-semibold text-xs sm:text-sm transition-colors">
+                        Review Again
+                    </button>
+                    <button onclick="markFlashcardMastered()" class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+                        <i class="fa-solid fa-check mr-1"></i> Got It
+                    </button>
+                    <button onclick="navigateFlashcard(1)" class="flex-1 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-xs sm:text-sm transition-colors">
+                        Next Card <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: 1-PAGE ULTRA-CONDENSED STUDY GUIDE ("CHEAT SHEET") -->
+        <!-- ========================================================= -->
+        <section id="tab-cheatsheet" class="hidden space-y-5">
+            <div id="cs-empty-state" class="text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto text-xl mb-3">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <h3 class="text-base font-bold">Zero-Fluff 1-Page Study Guide</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">Generate an ultra-condensed last-minute review sheet containing only tested formulas, rules, dates, and trap alerts.</p>
+                <button onclick="generateStudySession('cheatsheet')" class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                    Generate 1-Page Study Guide
+                </button>
+            </div>
+
+            <div id="cs-workspace" class="hidden bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">Last-Minute Exam Briefing</span>
+                        <h2 id="cs-title" class="text-xl sm:text-2xl font-extrabold mt-0.5">High-Yield Study Sheet</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyCheatSheet()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                            <i class="fa-regular fa-copy"></i> Copy Text
+                        </button>
+                        <button onclick="generateStudySession('quiz')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                            <i class="fa-solid fa-bolt"></i> Quiz Me On This
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Structured Cheat Sheet Content -->
+                <div id="cs-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mastery Analytics Modal -->
+    <div id="stats-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-emerald-500"></i> Your Mastery Tracker
+                </h3>
+                <button onclick="toggleStatsModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div id="modal-total-q" class="text-2xl font-extrabold text-indigo-500">0</div>
+                    <div class="text-xs text-slate-500">Questions Answered</div>
+                </div> 
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div id="modal-acc-pct" class="text-2xl font-extrabold text-emerald-500">0%</div>
+                    <div class="text-xs text-slate-500">Overall Accuracy</div>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Subject Breakdown</h4>
+                <div id="modal-subject-list" class="space-y-2 max-h-48 overflow-y-auto text-xs">
+                    <p class="text-slate-500 italic">Answer practice questions to build your subject profile.</p>
+                </div>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="resetStats()" class="text-xs text-rose-500 hover:underline font-semibold">Reset Stats</button>
+                <button onclick="toggleStatsModal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN PIN LOGIN MODAL                                                 -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold">Admin Portal Access</h3>
+                        <p class="text-[11px] text-slate-500">Instructor & Platform Controls</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLogin()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitAdminPin(event)" class="space-y-4">
+                <div>
+                    <label for="admin-pin-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Enter Admin Passcode</label>
+                    <input type="password" id="admin-pin-input" maxlength="12" placeholder="••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    <p id="admin-pin-feedback" class="hidden text-xs text-amber-500 font-medium mt-1.5 text-center">Incorrect PIN. Try default PIN: 1234</p>
+                    <p class="text-[11px] text-slate-400 mt-2 text-center">Default Demo PIN: <span class="font-mono font-bold text-indigo-400">1234</span></p>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-colors">
+                    Unlock Admin Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FULL ADMIN DASHBOARD OVERLAY                                          -->
+    <!-- ===================================================================== -->
+    <div id="admin-dashboard-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Admin Top Header -->
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-950/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-base sm:text-lg font-extrabold">APEX PREP Admin Command Center</h2>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-bold uppercase">Authenticated</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Manage custom exam questions, live announcements, student analytics & API keys</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="lockAdminPortal()" class="px-3 py-1.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock"></i> Lock
+                    </button>
+                    <button onclick="closeAdminDashboard()" class="w-8 h-8 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Sub-Navigation Tabs -->
+            <div class="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto bg-white dark:bg-slate-900">
+                <button onclick="switchAdminTab('overview')" id="admin-tab-btn-overview" class="admin-subtab px-3.5 py-2 text-xs sm:text-sm font-bold border-b-2 border-indigo-500 text-indigo-500 whitespace-nowrap">
+                    <i class="fa-solid fa-chart-pie mr-1.5"></i>Overview & Analytics
+                </button>
+                <button onclick="switchAdminTab('questions')" id="admin-tab-btn-questions" class="admin-subtab px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">
+                    <i class="fa-solid fa-database mr-1.5"></i>Custom Question Bank (<span id="admin-q-count-badge">0</span>)
+                </button>
+                <button onclick="switchAdminTab('announcements')" id="admin-tab-btn-announcements" class="admin-subtab px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">
+                    <i class="fa-solid fa-bullhorn mr-1.5"></i>Announcements & Countdown
+                </button>
+                <button onclick="switchAdminTab('settings')" id="admin-tab-btn-settings" class="admin-subtab px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">
+                    <i class="fa-solid fa-gear mr-1.5"></i>Platform & API Settings
+                </button>
+            </div>
+
+            <!-- Admin Scrollable Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
+
+                <!-- 1. OVERVIEW & STUDENT ANALYTICS -->
+                <div id="admin-view-overview" class="space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <div class="text-xs text-slate-500 font-semibold">Quizzes Completed</div>
+                            <div id="adm-stat-quizzes" class="text-2xl font-extrabold text-indigo-500 mt-1">0</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <div class="text-xs text-slate-500 font-semibold">Questions Answered</div>
+                            <div id="adm-stat-questions" class="text-2xl font-extrabold text-violet-500 mt-1">0</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <div class="text-xs text-slate-500 font-semibold">Average Accuracy</div>
+                            <div id="adm-stat-accuracy" class="text-2xl font-extrabold text-emerald-500 mt-1">0%</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <div class="text-xs text-slate-500 font-semibold">Custom Bank Items</div>
+                            <div id="adm-stat-custom" class="text-2xl font-extrabold text-amber-500 mt-1">0</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <!-- Subject Performance Breakdown -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <h3 class="text-sm font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-chart-bar text-indigo-500"></i> Subject Mastery Breakdown
+                            </h3>
+                            <div id="adm-subject-bars" class="space-y-3 text-xs">
+                                <p class="text-slate-500 italic">No student quiz data recorded yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity Log -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <h3 class="text-sm font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-emerald-500"></i> Recent Session Activity Log
+                            </h3>
+                            <div id="adm-activity-log" class="space-y-2 max-h-60 overflow-y-auto text-xs">
+                                <p class="text-slate-500 italic">Completed practice tests and snap-to-quiz sessions appear here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. CUSTOM QUESTION BANK BUILDER -->
+                <div id="admin-view-questions" class="hidden space-y-6">
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 id="adm-q-form-title" class="text-sm font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-plus-circle text-indigo-500"></i> Add Custom Exam Question
+                            </h3>
+                            <span class="text-[11px] text-slate-500">Automatically prioritized when students select matching Exam & Subject</span>
+                        </div>
+
+                        <form id="adm-question-form" onsubmit="saveAdminQuestion(event)" class="space-y-3.5">
+                            <input type="hidden" id="adm-edit-q-id" value="">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Exam Standard</label>
+                                    <select id="adm-q-exam" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                                        <option value="SAT">SAT</option>
+                                        <option value="PSAT/NMSQT">PSAT/NMSQT</option>
+                                        <option value="Virginia SOL">Virginia SOL</option>
+                                        <option value="AP Exam">AP Exam</option>
+                                        <option value="Classroom Quiz">Classroom Quiz</option>
+                                        <option value="Final / Midterm">Final / Midterm</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Subject</label>
+                                    <select id="adm-q-subject" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                                        <option value="Algebra 1 & 2">Algebra 1 & 2</option>
+                                        <option value="Geometry & Trigonometry">Geometry & Trigonometry</option>
+                                        <option value="SAT/PSAT Math (Heart of Algebra & Adv Math)">SAT/PSAT Math (All Domains)</option>
+                                        <option value="Pre-Calculus & Calculus">Pre-Calculus & Calculus</option>
+                                        <option value="Statistics & Probability">Statistics & Probability</option>
+                                        <option value="SAT/PSAT Reading & Writing">SAT/PSAT Reading & Writing</option>
+                                        <option value="English Literature & Composition">English Literature & Composition</option>
+                                        <option value="Grammar, Rhetoric & Vocabulary">Grammar, Rhetoric & Vocabulary</option>
+                                        <option value="Biology (SOL / AP)">Biology</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Earth & Environmental Science">Earth & Environmental Science</option>
+                                        <option value="US & Virginia History">US & Virginia History</option>
+                                        <option value="World History & Geography">World History & Geography</option>
+                                        <option value="Civics, Government & Economics">Civics, Government & Economics</option>
+                                        <option value="Psychology">Psychology</option>
+                                        <option value="Spanish">Spanish</option>
+                                        <option value="French">French</option>
+                                        <option value="Computer Science (Python / Java / Principles)">Computer Science</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Concept Tag</label>
+                                    <input type="text" id="adm-q-concept" placeholder="e.g., Quadratic Vertex" required class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Question Stem</label>
+                                <textarea id="adm-q-stem" rows="2" placeholder="Enter the full exam question..." required class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="adm-q-opt0" placeholder="Option A" required class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
+                                <input type="text" id="adm-q-opt1" placeholder="Option B" required class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
+                                <input type="text" id="adm-q-opt2" placeholder="Option C" required class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
+                                <input type="text" id="adm-q-opt3" placeholder="Option D" required class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Correct Option</label>
+                                    <select id="adm-q-correct" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">
+                                        <option value="0">Option A</option>
+                                        <option value="1">Option B</option>
+                                        <option value="2">Option C</option>
+                                        <option value="3">Option D</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Quick Hint</label>
+                                    <input type="text" id="adm-q-hint" placeholder="1-sentence strategic nudge..." required class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Step-by-Step Explanation</label>
+                                <textarea id="adm-q-explanation" rows="2" placeholder="Explain why the correct answer works and why distractors fail..." required class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs"></textarea>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                <div class="flex items-center gap-2">
+                                    <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+                                        <i class="fa-solid fa-save mr-1"></i> Save Question
+                                    </button>
+                                    <button type="button" onclick="resetAdminQuestionForm()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">
+                                        Clear
+                                    </button>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="exportCustomQuestionsJson()" class="px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                                        <i class="fa-solid fa-download mr-1"></i> Export JSON
+                                    </button>
+                                    <label class="px-3 py-2 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 text-xs font-semibold cursor-pointer">
+                                        <i class="fa-solid fa-upload mr-1"></i> Import JSON
+                                        <input type="file" accept=".json" class="hidden" onchange="importCustomQuestionsJson(event)">
+                                    </label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Saved Custom Questions List -->
+                    <div class="space-y-2.5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Saved Custom Questions</h4>
+                        <div id="adm-custom-questions-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- 3. ANNOUNCEMENTS & EXAM COUNTDOWN -->
+                <div id="admin-view-announcements" class="hidden space-y-5">
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">
+                        <h3 class="text-sm font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-indigo-500"></i> Live Top Banner & Exam Countdown
+                        </h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Banner Announcement Text (Leave empty to hide banner)</label>
+                                <input type="text" id="adm-announcement-input" placeholder="e.g., Virginia SOL Testing Window Starts Monday — Drill Algebra & Biology!" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Target Exam Label</label>
+                                    <input type="text" id="adm-countdown-label" placeholder="e.g., SAT Test Day" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Target Date</label>
+                                    <input type="date" id="adm-countdown-date" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pt-1">
+                                <button onclick="saveAnnouncementSettings()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                                    Publish Live Banner
+                                </button>
+                                <button onclick="clearAnnouncementSettings()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">
+                                    Clear Banner
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. PLATFORM & API SETTINGS -->
+                <div id="admin-view-settings" class="hidden space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Gemini API Key Override -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <h3 class="text-sm font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-key text-indigo-500"></i> Optional Gemini API Key Override
+                            </h3>
+                            <p class="text-xs text-slate-500">APEX PREP works 100% out-of-the-box with its built-in multi-subject & note-synthesis engine. Optionally add a Google AI Studio key here for live cloud vision parsing.</p>
+                            <input type="password" id="adm-api-key-input" placeholder="AIzaSy... (Optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+                            <div class="flex items-center gap-2">
+                                <button onclick="saveAdminApiKey()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Save Key</button>
+                                <button onclick="clearAdminApiKey()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Clear</button>
+                            </div>
+                        </div>
+
+                        <!-- Change Admin PIN & Reset Data -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <h3 class="text-sm font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-lock text-amber-500"></i> Security & Data Management
+                            </h3>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Update Admin PIN</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="adm-new-pin-input" maxlength="12" placeholder="New PIN (e.g., 4321)" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+                                    <button onclick="updateAdminPin()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Update PIN</button>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                                <span class="text-xs text-slate-500">Clear all student analytics & logs:</span>
+                                <button onclick="resetAllAdminAnalytics()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500/25 text-xs font-bold">Reset Analytics</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // APPLICATION STATE, ADMIN STORAGE & INITIALIZATION
+        // =========================================================================
+        const apiKey = ""; // Runtime environment injects API key if available
+        const GEMINI_MODEL = "gemini-2.5-flash";
+
+        const state = {
+            examType: "SAT",
+            uploadedImageBase64: null,
+            uploadedImageMimeType: null,
+            isAdminAuthenticated: false,
+            quiz: {
+                questions: [],
+                currentIndex: 0,
+                userAnswers: {},
+                timerInterval: null,
+                secondsElapsed: 0,
+                secondsRemaining: 0,
+                isTimed: false
+            },
+            flashcards: {
+                cards: [],
+                currentIndex: 0,
+                isFlipped: false
+            },
+            cheatSheet: null,
+            stats: JSON.parse(localStorage.getItem('apex_prep_stats') || '{"total":0,"correct":0,"quizzesCompleted":0,"subjects":{},"activityLog":[]}'),
+            admin: {
+                pin: localStorage.getItem('apex_admin_pin') || '1234',
+                customApiKey: localStorage.getItem('apex_admin_apikey') || '',
+                customQuestions: JSON.parse(localStorage.getItem('apex_admin_questions') || '[]'),
+                announcement: JSON.parse(localStorage.getItem('apex_admin_announcement') || '{"text":"","label":"","date":""}')
+            }
+        };
+
+        // Ensure stats structure has newer fields if loaded from older localStorage
+        if (typeof state.stats.quizzesCompleted !== 'number') state.stats.quizzesCompleted = 0;
+        if (!Array.isArray(state.stats.activityLog)) state.stats.activityLog = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateStatsUI();
+            updateTopicPlaceholder();
+            renderLiveAnnouncementBanner();
+            
+            // Keyboard shortcuts for fast study
+            document.addEventListener('keydown', (e) => {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+                
+                const fcTab = document.getElementById('tab-flashcards');
+                if (!fcTab.classList.contains('hidden') && state.flashcards.cards.length > 0) {
+                    if (e.code === 'Space') {
+                        e.preventDefault();
+                        flipFlashcard();
+                    } else if (e.code === 'ArrowRight') {
+                        navigateFlashcard(1);
+                    } else if (e.code === 'ArrowLeft') {
+                        navigateFlashcard(-1);
+                    }
+                }
+
+                const quizTab = document.getElementById('tab-quiz');
+                const quizWorkspace = document.getElementById('quiz-workspace');
+                if (!quizTab.classList.contains('hidden') && !quizWorkspace.classList.contains('hidden')) {
+                    const keyMap = { 'Digit1': 0, 'KeyA': 0, 'Digit2': 1, 'KeyB': 1, 'Digit3': 2, 'KeyC': 2, 'Digit4': 3, 'KeyD': 3 };
+                    if (keyMap[e.code] !== undefined) {
+                        selectAnswer(keyMap[e.code]);
+                    } else if (e.code === 'Enter') {
+                        navigateQuestion(1);
+                    }
+                }
+            });
+        });
+
+        // =========================================================================
+        // THEME, NAVIGATION & NON-BLOCKING NOTIFICATIONS
+        // =========================================================================
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon text-sm';
+            } else {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun text-sm';
+            }
+        }
+
+        function switchTab(tabName) {
+            const tabs = ['setup', 'quiz', 'flashcards', 'cheatsheet'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${t}`);
+                navBtn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+                navBtn.classList.add('text-slate-600', 'dark:text-slate-400');
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.add('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            // Never show red error banners; use clean slate/indigo/emerald styling
+            const colors = {
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700',
+                success: 'bg-emerald-600 text-white border-emerald-500'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) toast.remove();
+            }, 4000);
+        }
+
+        // =========================================================================
+        // EXAM & SUBJECT SETUP + SNAP-TO-QUIZ IMAGE HANDLING (WITH DRAG & DROP)
+        // =========================================================================
+        function selectExamType(exam) {
+            state.examType = exam;
+            document.querySelectorAll('.exam-btn').forEach(btn => {
+                if (btn.dataset.exam === exam) {
+                    btn.className = 'exam-btn active-exam px-3 py-2.5 rounded-xl border text-left transition-all bg-indigo-600 text-white border-indigo-600 shadow-sm';
+                    btn.querySelector('div:last-child').className = 'text-[11px] opacity-85';
+                } else {
+                    btn.className = 'exam-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-indigo-500/50 text-left transition-all';
+                    btn.querySelector('div:last-child').className = 'text-[11px] text-slate-500';
+                }
+            });
+        }
+
+        function updateTopicPlaceholder() {
+            const subject = document.getElementById('subject-select').value;
+            const input = document.getElementById('topic-input');
+            const placeholders = {
+                'Algebra 1 & 2': 'e.g., Quadratics, factoring, systems of inequalities...',
+                'Geometry & Trigonometry': 'e.g., Right triangles, circle theorems, SOHCAHTOA...',
+                'SAT/PSAT Math (Heart of Algebra & Adv Math)': 'e.g., Linear functions, exponential growth, nonlinear equations...',
+                'SAT/PSAT Reading & Writing': 'e.g., Command of evidence, transitions, punctuation rules...',
+                'Biology (SOL / AP)': 'e.g., Cellular respiration, DNA replication, Punnett squares...',
+                'Chemistry': 'e.g., Stoichiometry, periodic trends, chemical bonding...',
+                'US & Virginia History': 'e.g., Constitutional Convention, Civil War, Cold War...',
+                'Civics, Government & Economics': 'e.g., Checks and balances, Federal Reserve, supply & demand...'
+            };
+            input.placeholder = placeholders[subject] || 'e.g., Chapter 4 key concepts, formulas, or leave blank for mixed...';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById('upload-dropzone').classList.add('border-indigo-500', 'bg-indigo-500/5');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            document.getElementById('upload-dropzone').classList.remove('border-indigo-500', 'bg-indigo-500/5');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            document.getElementById('upload-dropzone').classList.remove('border-indigo-500', 'bg-indigo-500/5');
+            const file = e.dataTransfer?.files?.[0];
+            if (file) processImageFile(file);
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files?.[0];
+            if (file) processImageFile(file);
+        }
+
+        function processImageFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Please select a valid image file (JPG, PNG, WebP).', 'info');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_DIM = 1280;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height && width > MAX_DIM) {
+                        height *= MAX_DIM / width;
+                        width = MAX_DIM;
+                    } else if (height > MAX_DIM) {
+                        width *= MAX_DIM / height;
+                        height = MAX_DIM;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    state.uploadedImageBase64 = compressedDataUrl.split(',')[1];
+                    state.uploadedImageMimeType = 'image/jpeg';
+
+                    document.getElementById('notes-image-preview').src = compressedDataUrl;
+                    document.getElementById('image-preview-wrapper').classList.remove('hidden');
+                    document.getElementById('upload-prompt-content').classList.add('hidden');
+                    showToast('Notes photo captured! Ready to generate test questions.', 'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearUploadedImage() {
+            state.uploadedImageBase64 = null;
+            state.uploadedImageMimeType = null;
+            document.getElementById('camera-input').value = '';
+            document.getElementById('file-input').value = '';
+            document.getElementById('notes-image-preview').src = '';
+            document.getElementById('image-preview-wrapper').classList.add('hidden');
+            document.getElementById('upload-prompt-content').classList.remove('hidden');
+        }
+
+        function loadDemoNotesPreset() {
+            selectExamType('Virginia SOL');
+            document.getElementById('subject-select').value = 'Biology (SOL / AP)';
+            document.getElementById('topic-input').value = 'Cellular Respiration & Photosynthesis';
+            document.getElementById('notes-text-input').value = 
+`KEY CLASS NOTES - CELLULAR ENERGETICS:
+1. Photosynthesis occurs in chloroplasts: 6CO2 + 6H2O + Light Energy -> C6H12O6 + 6O2.
+   - Light-dependent reactions (thylakoid membrane): split H2O, release O2, make ATP & NADPH.
+   - Calvin Cycle (stroma): uses ATP, NADPH, and CO2 to build glucose.
+2. Cellular Respiration occurs in mitochondria: C6H12O6 + 6O2 -> 6CO2 + 6H2O + ~36-38 ATP.
+   - Glycolysis (cytoplasm, anaerobic): Glucose -> 2 Pyruvate + 2 net ATP.
+   - Krebs Cycle (mitochondrial matrix): breaks down pyruvate, releases CO2, loads NADH/FADH2.
+   - Electron Transport Chain (inner membrane / cristae): O2 is final electron acceptor, makes ~32-34 ATP.`;
+            showToast('Loaded sample Biology SOL notes! Click "Generate Practice Test Now".', 'info');
+        }
+
+        // =========================================================================
+        // RESILIENT GEMINI API CALLER + SAFE JSON PARSER (ZERO ERRORS)
+        // =========================================================================
+        function extractJsonSafely(rawText) {
+            if (!rawText) return null;
+            try {
+                const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+                return JSON.parse(cleaned);
+            } catch (e) {
+                const match = rawText.match(/\{[\s\S]*\}/);
+                if (match) {
+                    try { return JSON.parse(match[0]); } catch (_) { return null; }
+                }
+                return null;
+            }
+        }
+
+        async function callGeminiAPI(payload) {
+            const activeKey = state.admin.customApiKey || apiKey;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${activeKey}`;
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                if (!response.ok) return null;
+                const data = await response.json();
+                return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+            } catch (_) {
+                clearTimeout(timeoutId);
+                return null;
+            }
+        }
+
+        // =========================================================================
+        // BUILT-IN MULTI-SUBJECT & NOTE-SYNTHESIS FALLBACK ENGINE (100% RELIABLE)
+        // =========================================================================
+        function generateLocalMathQuestions(count, examType) {
+            const generators = [
+                () => {
+                    const m = Math.floor(Math.random() * 4) + 2;
+                    const b = Math.floor(Math.random() * 9) + 1;
+                    const x = Math.floor(Math.random() * 5) + 2;
+                    const y = m * x + b;
+                    return {
+                        concept: "Linear Functions",
+                        passage: "",
+                        question: `A linear function f is defined by f(x) = ${m}x + ${b}. What is the value of f(${x})?`,
+                        options: [`${y}`, `${m + x + b}`, `${m * x - b}`, `${y + m}`],
+                        correctIndex: 0,
+                        hint: `Substitute x = ${x} directly into ${m}x + ${b}.`,
+                        explanation: `Step 1: Substitute x = ${x} into f(x) = ${m}x + ${b}.\nStep 2: f(${x}) = ${m}(${x}) + ${b} = ${m * x} + ${b} = ${y}.\nTrap check: Adding instead of multiplying gives ${m + x + b}.`
+                    };
+                },
+                () => {
+                    const r1 = Math.floor(Math.random() * 4) + 1;
+                    const r2 = Math.floor(Math.random() * 5) + 2;
+                    const b = -(r1 + r2);
+                    const c = r1 * r2;
+                    return {
+                        concept: "Quadratic Equations",
+                        passage: "",
+                        question: `What is the sum of the solutions to the equation x² ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}x + ${c} = 0?`,
+                        options: [`${r1 + r2}`, `${-(r1 + r2)}`, `${c}`, `${Math.abs(r1 - r2)}`],
+                        correctIndex: 0,
+                        hint: `For ax² + bx + c = 0, the sum of the roots equals -b/a.`,
+                        explanation: `Factoring gives (x - ${r1})(x - ${r2}) = 0, so the roots are x = ${r1} and x = ${r2}.\nTheir sum is ${r1} + ${r2} = ${r1 + r2}. (Shortcut: -b/a = -(${b})/1 = ${r1 + r2}.)`
+                    };
+                },
+                () => {
+                    const triples = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]];
+                    const [a, b, c] = triples[Math.floor(Math.random() * triples.length)];
+                    return {
+                        concept: "Right Triangle Trigonometry",
+                        passage: "",
+                        question: `In a right triangle, the two legs have lengths ${a} and ${b}. What is the sine of the angle opposite the side of length ${a}?`,
+                        options: [`${a}/${c}`, `${b}/${c}`, `${a}/${b}`, `${c}/${a}`],
+                        correctIndex: 0,
+                        hint: `Use the Pythagorean theorem (a² + b² = c²) to find the hypotenuse first, then apply SOHCAHTOA.`,
+                        explanation: `Step 1: Hypotenuse c = √(${a}² + ${b}²) = √(${a * a + b * b}) = ${c}.\nStep 2: sin(θ) = Opposite / Hypotenuse = ${a}/${c}.\nTrap check: ${a}/${b} is tangent, and ${b}/${c} is cosine.`
+                    };
+                },
+                () => {
+                    const init = (Math.floor(Math.random() * 4) + 2) * 100;
+                    const rate = [10, 15, 20, 25][Math.floor(Math.random() * 4)];
+                    return {
+                        concept: "Exponential Growth",
+                        passage: "",
+                        question: `A lab culture starts with ${init} bacteria and increases by ${rate}% every hour. Which equation models the population P after t hours?`,
+                        options: [
+                            `P = ${init}(${(1 + rate / 100).toFixed(2)})^t`,
+                            `P = ${init}(${(rate / 100).toFixed(2)})^t`,
+                            `P = ${init} + ${rate}t`,
+                            `P = ${init}(1 + ${rate})^t`
+                        ],
+                        correctIndex: 0,
+                        hint: `Convert ${rate}% to a decimal and add it to 1 for the growth factor.`,
+                        explanation: `Exponential growth follows P = a(1 + r)^t.\nWith a = ${init} and r = ${rate}% = ${(rate / 100).toFixed(2)}, the growth factor is 1 + ${(rate / 100).toFixed(2)} = ${(1 + rate / 100).toFixed(2)}.`
+                    };
+                },
+                () => {
+                    const base = Math.floor(Math.random() * 10) + 12;
+                    const outlier = base + 35;
+                    return {
+                        concept: "Statistics & Outliers",
+                        passage: `Dataset A: {${base}, ${base + 1}, ${base + 2}, ${base + 3}, ${base + 4}}\nDataset B: {${base}, ${base + 1}, ${base + 2}, ${base + 3}, ${outlier}}`,
+                        question: `How does the median of Dataset B compare to the median of Dataset A?`,
+                        options: [
+                            `The medians of Dataset A and Dataset B are equal.`,
+                            `The median of Dataset B is 7 greater than Dataset A.`,
+                            `The median of Dataset B is smaller than Dataset A.`,
+                            `The median of Dataset B cannot be determined.`
+                        ],
+                        correctIndex: 0,
+                        hint: `Find the middle (3rd) value in each ordered list of 5 numbers.`,
+                        explanation: `Both datasets are ordered and contain 5 values, so the median is the 3rd value (${base + 2}) in both sets. Outliers pull the mean upward, not the median.`
+                    };
+                }
+            ];
+
+            const results = [];
+            for (let i = 0; i < count; i++) {
+                const q = generators[i % generators.length]();
+                q.concept = `${examType} • ${q.concept}`;
+                results.push(q);
+            }
+            return results;
+        }
+
+        function generateNoteSynthesizedQuestions(notesText, count, examType, subject) {
+            const lines = notesText.split(/\n+/).map(l => l.replace(/^[-*•\d.)]+\s*/, '').trim()).filter(l => l.length > 18);
+            const questions = [];
+
+            for (let i = 0; i < count; i++) {
+                const line = lines[i % lines.length];
+                const colonIdx = line.indexOf(':');
+                let term = subject;
+                let fact = line;
+
+                if (colonIdx > 2 && colonIdx < 45) {
+                    term = line.slice(0, colonIdx).trim();
+                    fact = line.slice(colonIdx + 1).trim();
+                }
+
+                questions.push({
+                    concept: `Notes Check: ${term.slice(0, 26)}`,
+                    passage: `Student Note Excerpt:\n"${line}"`,
+                    question: `Based on your study notes regarding ${term}, which statement is directly supported?`,
+                    options: [
+                        fact.charAt(0).toUpperCase() + fact.slice(1),
+                        `It occurs exclusively in the absence of all standard inputs or conditions.`,
+                        `It reverses the primary mechanism described in your notes.`,
+                        `It has no measurable impact on the system or outcome.`
+                    ],
+                    correctIndex: 0,
+                    hint: `Match the exact cause-and-effect relationship stated in your note excerpt.`,
+                    explanation: `Your notes explicitly state that ${term}: ${fact}. The remaining choices contradict or overgeneralize the recorded rule.`
+                });
+            }
+            return questions;
+        }
+
+        function getSubjectCurriculumBank(subject, examType) {
+            const banks = {
+                biology: [
+                    {
+                        concept: "Cellular Energetics",
+                        passage: "",
+                        question: "Which organelle and membrane structure is the primary site of the light-dependent reactions of photosynthesis?",
+                        options: ["Thylakoid membranes of the chloroplast", "Cristae of the mitochondrion", "Stroma of the chloroplast", "Smooth endoplasmic reticulum"],
+                        correctIndex: 0,
+                        hint: "Think about where chlorophyll captures photons and splits water.",
+                        explanation: "Light-dependent reactions occur on the thylakoid membranes inside chloroplasts, generating ATP and NADPH while releasing O2. The Calvin cycle occurs in the stroma."
+                    },
+                    {
+                        concept: "Cellular Respiration",
+                        passage: "",
+                        question: "What is the primary role of oxygen (O₂) during aerobic cellular respiration?",
+                        options: ["It serves as the final electron acceptor in the electron transport chain.", "It directly splits glucose into pyruvate during glycolysis.", "It transports carbon dioxide out of the mitochondrial matrix.", "It provides activation energy for the Calvin cycle."],
+                        correctIndex: 0,
+                        hint: "Consider what happens at the end of the Electron Transport Chain in the mitochondria.",
+                        explanation: "Oxygen acts as the final electron acceptor at the end of the electron transport chain, combining with electrons and H+ ions to form water (H2O) and enabling ~32-34 ATP production."
+                    },
+                    {
+                        concept: "Molecular Genetics",
+                        passage: "",
+                        question: "During DNA replication, which enzyme is responsible for unwinding the double helix by breaking hydrogen bonds between base pairs?",
+                        options: ["DNA helicase", "DNA polymerase", "RNA primase", "DNA ligase"],
+                        correctIndex: 0,
+                        hint: "Its name sounds like 'helix' because it unzips the double helix.",
+                        explanation: "DNA helicase unzips the DNA double helix at the replication fork. DNA polymerase synthesizes the new complementary strand, and ligase joins Okazaki fragments."
+                    }
+                ],
+                reading: [
+                    {
+                        concept: "Logical Transitions",
+                        passage: "Early urban planners assumed wider highways would permanently eliminate traffic congestion. _______ subsequent transportation studies revealed that expanded road capacity quickly attracts additional drivers, a phenomenon known as induced demand.",
+                        question: "Which choice completes the text with the most logical transition?",
+                        options: ["However,", "Consequently,", "Similarly,", "For instance,"],
+                        correctIndex: 0,
+                        hint: "The second sentence contradicts the expectation set up in the first sentence.",
+                        explanation: "'However,' signals a contrast between what planners assumed and what studies actually found. 'Consequently' and 'Similarly' indicate cause or agreement, which contradicts the passage."
+                    },
+                    {
+                        concept: "Standard English Conventions",
+                        passage: "Marine biologist Dr. Sylvia Earle, who has led more than a hundred underwater expeditions, _______ advocating for a global network of marine protected areas.",
+                        question: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+                        options: ["continues", "continue", "have continued", "are continuing"],
+                        correctIndex: 0,
+                        hint: "Cross out the nonessential clause between the commas ('who has led... expeditions') to match the singular subject.",
+                        explanation: "The singular subject 'Dr. Sylvia Earle' requires the singular verb 'continues'. All other options are plural verbs."
+                    },
+                    {
+                        concept: "Words in Context",
+                        passage: "Rather than offering a _______ account of the treaty negotiations, the historian meticulously documented every minor disagreement and procedural delay.",
+                        question: "Which choice completes the text with the most logical and precise word?",
+                        options: ["cursory", "comprehensive", "pedantic", "convoluted"],
+                        correctIndex: 0,
+                        hint: "Look for a word that contrasts with 'meticulously documented every minor disagreement'.",
+                        explanation: "'Cursory' means hasty and superficial, which directly contrasts with 'meticulously documented'. 'Comprehensive' means thorough, which would match rather than contrast."
+                    }
+                ],
+                history: [
+                    {
+                        concept: "Constitutional Foundations",
+                        passage: "",
+                        question: "Which principle of the U.S. Constitution divides authority between the national government and state governments?",
+                        options: ["Federalism", "Judicial review", "Popular sovereignty", "Executive privilege"],
+                        correctIndex: 0,
+                        hint: "Think of the relationship between federal and state powers (e.g., Tenth Amendment).",
+                        explanation: "Federalism divides governing power between the federal (national) government and individual state governments. Judicial review is the courts' power to declare laws unconstitutional."
+                    },
+                    {
+                        concept: "Civil War & Reconstruction",
+                        passage: "",
+                        question: "What was the primary impact of the Fourteenth Amendment following the American Civil War?",
+                        options: ["It granted citizenship to all persons born in the U.S. and guaranteed equal protection under the law.", "It abolished slavery throughout the United States.", "It prohibited denying voting rights based on race or previous servitude.", "It established the federal income tax."],
+                        correctIndex: 0,
+                        hint: "13th = Freedom, 14th = Citizenship & Equal Protection, 15th = Voting.",
+                        explanation: "The 14th Amendment established birthright citizenship and the Equal Protection Clause. The 13th abolished slavery, and the 15th protected male voting rights."
+                    }
+                ],
+                chemistry: [
+                    {
+                        concept: "Periodic Trends",
+                        passage: "",
+                        question: "As you move from left to right across a period on the periodic table, how do atomic radius and electronegativity generally change?",
+                        options: ["Atomic radius decreases and electronegativity increases.", "Both atomic radius and electronegativity increase.", "Atomic radius increases and electronegativity decreases.", "Both atomic radius and electronegativity decrease."],
+                        correctIndex: 0,
+                        hint: "More protons pull valence electrons closer to the nucleus across a row.",
+                        explanation: "Moving left to right adds protons to the same energy shell, increasing effective nuclear charge. This pulls electrons closer (smaller radius) and attracts bonding electrons more strongly (higher electronegativity)."
+                    }
+                ]
+            };
+
+            const lower = subject.toLowerCase();
+            if (lower.includes('bio') || lower.includes('earth')) return banks.biology;
+            if (lower.includes('read') || lower.includes('english') || lower.includes('grammar') || lower.includes('spanish') || lower.includes('french')) return banks.reading;
+            if (lower.includes('hist') || lower.includes('civics') || lower.includes('psych')) return banks.history;
+            if (lower.includes('chem') || lower.includes('phys')) return banks.chemistry;
+
+            return [
+                ...banks.biology.slice(0, 1),
+                ...banks.reading.slice(0, 1),
+                ...banks.history.slice(0, 1)
+            ].map(q => ({ ...q, concept: `${examType} • ${q.concept}` }));
+        }
+
+        function buildFallbackQuizQuestions({ subject, customTopic, notesText, qCount, examType }) {
+            // 1. Prioritize any matching Custom Admin Questions first!
+            const matchingAdmin = state.admin.customQuestions.filter(q =>
+                q.subject === subject || q.exam === examType
+            );
+
+            let pool = [...matchingAdmin];
+
+            // 2. If notes were pasted, synthesize questions from them
+            if (notesText && notesText.length > 25) {
+                pool = pool.concat(generateNoteSynthesizedQuestions(notesText, qCount, examType, subject));
+            }
+
+            // 3. Fill remaining slots with dynamic math or subject curriculum questions
+            const lowerSub = subject.toLowerCase();
+            if (lowerSub.includes('math') || lowerSub.includes('algebra') || lowerSub.includes('geom') || lowerSub.includes('calc') || lowerSub.includes('stat')) {
+                pool = pool.concat(generateLocalMathQuestions(qCount, examType));
+            } else {
+                const subBank = getSubjectCurriculumBank(subject, examType);
+                while (pool.length < qCount) {
+                    pool = pool.concat(subBank);
+                }
+            }
+
+            return pool.slice(0, qCount).map(q => ({
+                ...q,
+                concept: customTopic ? `${customTopic} (${q.concept})` : q.concept
+            }));
+        }
+
+        // =========================================================================
+        // MASTER GENERATOR: QUIZ, FLASHCARDS, OR 1-PAGE CHEAT SHEET
+        // =========================================================================
+        async function generateStudySession(mode, overrideTopic = null) {
+            const subject = document.getElementById('subject-select').value;
+            const customTopic = overrideTopic || document.getElementById('topic-input').value.trim();
+            const notesText = document.getElementById('notes-text-input').value.trim();
+            const qCount = parseInt(document.getElementById('question-count').value, 10);
+            const difficulty = document.getElementById('difficulty-select').value;
+            const hasImage = Boolean(state.uploadedImageBase64);
+
+            ['setup', 'quiz', 'flashcards', 'cheatsheet'].forEach(t => document.getElementById(`tab-${t}`).classList.add('hidden'));
+            const loadingPanel = document.getElementById('loading-panel');
+            loadingPanel.classList.remove('hidden');
+
+            const titles = {
+                quiz: hasImage ? 'Scanning Your Notes & Building Exam Questions...' : `Generating ${state.examType} ${subject} Practice Test...`,
+                flashcards: 'Extracting Active Recall Flashcards...',
+                cheatsheet: 'Condensing Material Into a Zero-Fluff 1-Page Guide...'
+            };
+            document.getElementById('loading-title').textContent = titles[mode];
+
+            // Slight visual pause so transition feels smooth, never throws an error
+            await new Promise(r => setTimeout(r, 320));
+
+            if (mode === 'quiz') {
+                await buildPracticeQuiz({ subject, customTopic, notesText, qCount, difficulty, hasImage });
+                loadingPanel.classList.add('hidden');
+                switchTab('quiz');
+            } else if (mode === 'flashcards') {
+                await buildFlashcardDeck({ subject, customTopic, notesText, hasImage });
+                loadingPanel.classList.add('hidden');
+                switchTab('flashcards');
+            } else if (mode === 'cheatsheet') {
+                await buildCheatSheet({ subject, customTopic, notesText, hasImage });
+                loadingPanel.classList.add('hidden');
+                switchTab('cheatsheet');
+            }
+        }
+
+        async function buildPracticeQuiz({ subject, customTopic, notesText, qCount, difficulty, hasImage }) {
+            let questions = null;
+            const activeKey = state.admin.customApiKey || apiKey;
+
+            if (activeKey) {
+                const prompt = `Generate ${qCount} multiple-choice practice questions in strict JSON format:
+{"questions":[{"concept":"string","passage":"string","question":"string","options":["A","B","C","D"],"correctIndex":0,"hint":"string","explanation":"string"}]}
+Exam Style: ${state.examType} | Subject: ${subject} | Topic: ${customTopic || 'High-yield core concepts'} | Difficulty: ${difficulty}
+${notesText ? `\nStudent Notes:\n${notesText}` : ''}
+${hasImage ? '\nAnalyze the attached image of student notes and generate exam questions directly from it.' : ''}`;
+
+                const parts = [{ text: prompt }];
+                if (hasImage) {
+                    parts.push({
+                        inlineData: {
+                            mimeType: state.uploadedImageMimeType,
+                            data: state.uploadedImageBase64
+                        }
+                    });
+                }
+
+                const rawJson = await callGeminiAPI({
+                    contents: [{ role: 'user', parts }],
+                    generationConfig: { responseMimeType: "application/json" }
+                });
+                const parsed = extractJsonSafely(rawJson);
+                if (parsed?.questions?.length > 0) {
+                    questions = parsed.questions;
+                }
+            }
+
+            if (!questions) {
+                questions = buildFallbackQuizQuestions({ subject, customTopic, notesText, qCount, examType: state.examType });
+            }
+
+            state.quiz.questions = questions;
+            state.quiz.currentIndex = 0;
+            state.quiz.userAnswers = {};
+            state.quiz.secondsElapsed = 0;
+            state.quiz.isTimed = document.getElementById('timer-mode').value === 'timed';
+            state.quiz.secondsRemaining = questions.length * 75;
+
+            document.getElementById('quiz-badge-exam').textContent = state.examType;
+            document.getElementById('quiz-badge-subject').textContent = customTopic || subject;
+            document.getElementById('q-total-num').textContent = questions.length;
+            document.getElementById('q-score-num').textContent = '0';
+
+            document.getElementById('quiz-empty-state').classList.add('hidden');
+            document.getElementById('quiz-results-panel').classList.add('hidden');
+            document.getElementById('quiz-workspace').classList.remove('hidden');
+
+            startQuizTimer();
+            renderCurrentQuestion();
+        }
+
+        // =========================================================================
+        // QUIZ RENDERING, INTERACTION & TIMER LOGIC
+        // =========================================================================
+        function startQuizTimer() {
+            if (state.quiz.timerInterval) clearInterval(state.quiz.timerInterval);
+            const timerBox = document.getElementById('quiz-timer-box');
+            const timerDisplay = document.getElementById('quiz-timer-display');
+
+            if (state.quiz.isTimed) {
+                timerBox.classList.remove('hidden');
+                timerBox.classList.add('flex');
+            } else {
+                timerBox.classList.add('hidden');
+                timerBox.classList.remove('flex');
+            }
+
+            state.quiz.timerInterval = setInterval(() => {
+                state.quiz.secondsElapsed++;
+                if (state.quiz.isTimed) {
+                    state.quiz.secondsRemaining--;
+                    if (state.quiz.secondsRemaining <= 0) {
+                        clearInterval(state.quiz.timerInterval);
+                        showToast('Time is up! Reviewing your results.', 'info');
+                        finishQuiz();
+                        return;
+                    }
+                    const mins = String(Math.floor(state.quiz.secondsRemaining / 60)).padStart(2, '0');
+                    const secs = String(state.quiz.secondsRemaining % 60).padStart(2, '0');
+                    timerDisplay.textContent = `${mins}:${secs}`;
+                }
+            }, 1000);
+        }
+
+        function renderCurrentQuestion() {
+            const idx = state.quiz.currentIndex;
+            const q = state.quiz.questions[idx];
+            const total = state.quiz.questions.length;
+            const userChoice = state.quiz.userAnswers[idx];
+            const isAnswered = userChoice !== undefined;
+
+            document.getElementById('q-current-num').textContent = idx + 1;
+            document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+            document.getElementById('q-concept-tag').textContent = `Concept: ${q.concept}`;
+
+            const passageBox = document.getElementById('q-passage-box');
+            if (q.passage && q.passage.trim().length > 0) {
+                passageBox.textContent = q.passage;
+                passageBox.classList.remove('hidden');
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            document.getElementById('q-stem').textContent = q.question;
+
+            document.getElementById('q-hint-box').classList.add('hidden');
+            document.getElementById('q-hint-text').textContent = q.hint;
+            document.getElementById('q-eli5-box').classList.add('hidden');
+            document.getElementById('q-eli5-box').textContent = '';
+
+            const optionsList = document.getElementById('q-options-list');
+            optionsList.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = isAnswered;
+
+                let baseClasses = 'w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3.5 text-sm sm:text-base ';
+                let badgeClasses = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ';
+
+                if (!isAnswered) {
+                    baseClasses += 'bg-slate-50 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 hover:border-indigo-500 hover:bg-indigo-500/5 cursor-pointer';
+                    badgeClasses += 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+                } else {
+                    if (optIdx === q.correctIndex) {
+                        baseClasses += 'bg-emerald-500/10 border-emerald-500 text-slate-900 dark:text-white font-medium';
+                        badgeClasses += 'bg-emerald-500 text-white';
+                    } else if (optIdx === userChoice) {
+                        baseClasses += 'bg-rose-500/10 border-rose-500 text-slate-900 dark:text-white';
+                        badgeClasses += 'bg-rose-500 text-white';
+                    } else {
+                        baseClasses += 'bg-slate-50/50 dark:bg-slate-950/40 border-slate-200/60 dark:border-slate-800/60 opacity-60';
+                        badgeClasses += 'bg-slate-200 dark:bg-slate-800 text-slate-500';
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.innerHTML = `
+                    <span class="${badgeClasses}">${letters[optIdx]}</span>
+                    <span class="flex-1 leading-snug">${escapeHtml(optText)}</span>
+                    ${isAnswered && optIdx === q.correctIndex ? '<i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>' : ''}
+                    ${isAnswered && optIdx === userChoice && optIdx !== q.correctIndex ? '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg mt-0.5"></i>' : ''}
+                `;
+
+                if (!isAnswered) {
+                    btn.onclick = () => selectAnswer(optIdx);
+                }
+
+                optionsList.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('q-explanation-box');
+            if (isAnswered) {
+                const isCorrect = userChoice === q.correctIndex;
+                const badge = document.getElementById('q-result-badge');
+                if (isCorrect) {
+                    badge.textContent = 'Correct! +1 Mastery';
+                    badge.className = 'text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+                } else {
+                    badge.textContent = `Incorrect — Correct Answer is ${letters[q.correctIndex]}`;
+                    badge.className = 'text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400';
+                }
+                document.getElementById('q-explanation-text').innerHTML = formatTextWithLineBreaks(q.explanation);
+                expBox.classList.remove('hidden');
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            const nextBtn = document.getElementById('btn-next-q');
+            if (idx === total - 1) {
+                nextBtn.innerHTML = 'Finish & View Breakdown <i class="fa-solid fa-flag-checkered ml-1.5"></i>';
+            } else {
+                nextBtn.innerHTML = 'Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>';
+            }
+        }
+
+        function selectAnswer(optIdx) {
+            const idx = state.quiz.currentIndex;
+            if (state.quiz.userAnswers[idx] !== undefined) return;
+
+            state.quiz.userAnswers[idx] = optIdx;
+            const q = state.quiz.questions[idx];
+            const isCorrect = optIdx === q.correctIndex;
+
+            let currentScore = 0;
+            Object.entries(state.quiz.userAnswers).forEach(([qIndex, chosen]) => {
+                if (chosen === state.quiz.questions[qIndex].correctIndex) currentScore++;
+            });
+            document.getElementById('q-score-num').textContent = currentScore;
+
+            recordQuestionStat(document.getElementById('subject-select').value, isCorrect);
+            renderCurrentQuestion();
+        }
+
+        function toggleHint() {
+            document.getElementById('q-hint-box').classList.toggle('hidden');
+        }
+
+        async function explainEvenSimpler() {
+            const q = state.quiz.questions[state.quiz.currentIndex];
+            const eli5Box = document.getElementById('q-eli5-box');
+            const btn = document.getElementById('btn-eli5');
+
+            eli5Box.classList.remove('hidden');
+            eli5Box.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Breaking it down in plain English...';
+            btn.disabled = true;
+
+            const activeKey = state.admin.customApiKey || apiKey;
+            let simpleText = null;
+
+            if (activeKey) {
+                const prompt = `Explain this test question and why "${q.options[q.correctIndex]}" is right in 2 ultra-simple sentences:\nQuestion: ${q.question}\nAnswer: ${q.options[q.correctIndex]}`;
+                simpleText = await callGeminiAPI({ contents: [{ role: 'user', parts: [{ text: prompt }] }] });
+            }
+
+            if (!simpleText) {
+                simpleText = `Focus on the core rule in "${q.concept}": ${q.hint} That directly leads to "${q.options[q.correctIndex]}" without falling for trap numbers or extreme wording.`;
+            }
+
+            eli5Box.innerHTML = `<strong>Simple Breakdown:</strong> ${escapeHtml(simpleText)}`;
+            btn.disabled = false;
+        }
+
+        async function generateSimilarQuestion() {
+            const q = state.quiz.questions[state.quiz.currentIndex];
+            const btn = document.getElementById('btn-similar');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            const subject = document.getElementById('subject-select').value;
+            let newQ = null;
+            const activeKey = state.admin.customApiKey || apiKey;
+
+            if (activeKey) {
+                const prompt = `Create 1 new ${state.examType} MCQ testing "${q.concept}" in JSON {"concept":"","passage":"","question":"","options":["","","",""],"correctIndex":0,"hint":"","explanation":""}:\nOriginal: ${q.question}`;
+                const raw = await callGeminiAPI({
+                    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                    generationConfig: { responseMimeType: "application/json" }
+                });
+                const parsed = extractJsonSafely(raw);
+                if (parsed?.question && parsed?.options?.length === 4) newQ = parsed;
+            }
+
+            if (!newQ) {
+                const fallbackPool = buildFallbackQuizQuestions({ subject, customTopic: q.concept, notesText: '', qCount: 2, examType: state.examType });
+                newQ = fallbackPool[fallbackPool.length - 1];
+            }
+
+            const insertIdx = state.quiz.currentIndex + 1;
+            state.quiz.questions.splice(insertIdx, 0, newQ);
+            const updatedAnswers = {};
+            Object.entries(state.quiz.userAnswers).forEach(([k, v]) => {
+                const numK = parseInt(k, 10);
+                updatedAnswers[numK >= insertIdx ? numK + 1 : numK] = v;
+            });
+            state.quiz.userAnswers = updatedAnswers;
+            state.quiz.currentIndex = insertIdx;
+
+            document.getElementById('q-total-num').textContent = state.quiz.questions.length;
+            renderCurrentQuestion();
+            showToast('Added a fresh practice clone of that concept!', 'success');
+
+            btn.innerHTML = originalHtml;
+            btn.disabled = false;
+        }
+
+        function navigateQuestion(delta) {
+            const nextIdx = state.quiz.currentIndex + delta;
+            if (nextIdx < 0) return;
+            if (nextIdx >= state.quiz.questions.length) {
+                finishQuiz();
+                return;
+            }
+            state.quiz.currentIndex = nextIdx;
+            renderCurrentQuestion();
+        }
+
+        function finishQuiz() {
+            if (state.quiz.timerInterval) clearInterval(state.quiz.timerInterval);
+
+            const total = state.quiz.questions.length;
+            let correct = 0;
+            const missedConcepts = new Set();
+
+            state.quiz.questions.forEach((q, idx) => {
+                if (state.quiz.userAnswers[idx] === q.correctIndex) {
+                    correct++;
+                } else {
+                    missedConcepts.add(q.concept);
+                }
+            });
+
+            const pct = Math.round((correct / total) * 100);
+            const mins = String(Math.floor(state.quiz.secondsElapsed / 60)).padStart(2, '0');
+            const secs = String(state.quiz.secondsElapsed % 60).padStart(2, '0');
+
+            // Log completed session for Admin Analytics
+            state.stats.quizzesCompleted++;
+            state.stats.activityLog.unshift({
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                exam: state.examType,
+                subject: document.getElementById('subject-select').value,
+                score: `${correct}/${total} (${pct}%)`
+            });
+            if (state.stats.activityLog.length > 25) state.stats.activityLog.pop();
+            localStorage.setItem('apex_prep_stats', JSON.stringify(state.stats));
+
+            document.getElementById('res-score-pct').textContent = `${pct}%`;
+            document.getElementById('res-correct-count').textContent = `${correct}/${total}`;
+            document.getElementById('res-time-taken').textContent = `${mins}:${secs}`;
+
+            const weakContainer = document.getElementById('weak-spots-container');
+            const weakList = document.getElementById('weak-spots-list');
+            const drillBtn = document.getElementById('btn-drill-weak');
+
+            if (missedConcepts.size > 0) {
+                weakList.innerHTML = Array.from(missedConcepts).map(c => `<li>• <strong>${escapeHtml(c)}</strong></li>`).join('');
+                weakContainer.classList.remove('hidden');
+                drillBtn.classList.remove('hidden');
+                drillBtn.dataset.topics = Array.from(missedConcepts).join(', ');
+            } else {
+                weakContainer.classList.add('hidden');
+                drillBtn.classList.add('hidden');
+            }
+
+            document.getElementById('quiz-workspace').classList.add('hidden');
+            document.getElementById('quiz-results-panel').classList.remove('hidden');
+        }
+
+        function drillWeakSpots() {
+            const topics = document.getElementById('btn-drill-weak').dataset.topics;
+            if (topics) {
+                generateStudySession('quiz', `Targeted drill on: ${topics}`);
+            }
+        }
+
+        // =========================================================================
+        // FLASHCARDS ENGINE (WITH BUILT-IN FALLBACK)
+        // =========================================================================
+        async function buildFlashcardDeck({ subject, customTopic, notesText, hasImage }) {
+            let cards = null;
+            const activeKey = state.admin.customApiKey || apiKey;
+
+            if (activeKey) {
+                const prompt = `Create 8 high-yield active recall flashcards in strict JSON {"cards":[{"front":"","back":"","hook":""}]} for ${state.examType} (${subject}${customTopic ? ` - ${customTopic}` : ''}).
+${notesText ? `\nBase cards on these notes:\n${notesText}` : ''}
+${hasImage ? '\nExtract key facts/concepts from the attached image of notes.' : ''}`;
+
+                const parts = [{ text: prompt }];
+                if (hasImage) {
+                    parts.push({ inlineData: { mimeType: state.uploadedImageMimeType, data: state.uploadedImageBase64 } });
+                }
+
+                const raw = await callGeminiAPI({
+                    contents: [{ role: 'user', parts }],
+                    generationConfig: { responseMimeType: "application/json" }
+                });
+                const parsed = extractJsonSafely(raw);
+                if (parsed?.cards?.length > 0) cards = parsed.cards;
+            }
+
+            if (!cards) {
+                cards = [
+                    { front: `${state.examType} Core Rule: Discriminant (b² - 4ac)`, back: "> 0 means 2 real roots; = 0 means 1 real root; < 0 means 0 real (2 complex) roots.", hook: "Check b² - 4ac before factoring!" },
+                    { front: "Photosynthesis vs. Cellular Respiration Equations", back: "Photosynthesis: 6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂. Respiration is the exact reverse.", hook: "Chloroplasts build glucose; Mitochondria burn it." },
+                    { front: "SAT/PSAT Semicolon & Period Rule", back: "A semicolon (;) and a period (.) are grammatically identical—both must separate two complete independent clauses.", hook: "If a period works, a semicolon works." },
+                    { front: "Virginia SOL / U.S. History: 13th, 14th, 15th Amendments", back: "13th: Abolished slavery. 14th: Citizenship & Equal Protection. 15th: Voting rights regardless of race.", hook: "Free Citizens Vote (13-14-15)." },
+                    { front: "Exponential Growth vs. Decay Formula", back: "y = a(1 + r)^t for growth; y = a(1 - r)^t for decay, where a = initial value and r = decimal rate.", hook: "Always convert % to decimal first." },
+                    { front: "Periodic Trend: Electronegativity & Atomic Radius", back: "Across a period (L→R): Radius shrinks, Electronegativity rises. Down a group (T→B): Radius grows.", hook: "Fluorine is the most electronegative element." }
+                ];
+            }
+
+            state.flashcards.cards = cards;
+            state.flashcards.currentIndex = 0;
+            state.flashcards.isFlipped = false;
+
+            document.getElementById('fc-empty-state').classList.add('hidden');
+            document.getElementById('fc-workspace').classList.remove('hidden');
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const deck = state.flashcards.cards;
+            if (!deck.length) return;
+            const card = deck[state.flashcards.currentIndex];
+
+            state.flashcards.isFlipped = false;
+            document.getElementById('fc-card-inner').classList.remove('rotate-y-180');
+
+            document.getElementById('fc-index').textContent = state.flashcards.currentIndex + 1;
+            document.getElementById('fc-total').textContent = deck.length;
+            document.getElementById('fc-front-text').textContent = card.front;
+            document.getElementById('fc-back-text').textContent = card.back;
+            document.getElementById('fc-memory-hook').textContent = `Exam Hook: ${card.hook}`;
+        }
+
+        function flipFlashcard() {
+            state.flashcards.isFlipped = !state.flashcards.isFlipped;
+            const inner = document.getElementById('fc-card-inner');
+            if (state.flashcards.isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function navigateFlashcard(delta) {
+            const len = state.flashcards.cards.length;
+            if (!len) return;
+            state.flashcards.currentIndex = (state.flashcards.currentIndex + delta + len) % len;
+            renderFlashcard();
+        }
+
+        // =========================================================================
+        // 1-PAGE ZERO-FLUFF STUDY GUIDE ("CHEAT SHEET") WITH BUILT-IN FALLBACK
+        // =========================================================================
+        async function buildCheatSheet({ subject, customTopic, notesText, hasImage }) {
+            let parsed = null;
+            const activeKey = state.admin.customApiKey || apiKey;
+
+            if (activeKey) {
+                const prompt = `Create an ultra-condensed 1-page exam cheat sheet in strict JSON {"title":"","sections":[{"heading":"","bullets":[""]}]} for ${state.examType}: ${subject}${customTopic ? ` (${customTopic})` : ''}.
+${notesText ? `\nSynthesize from these notes:\n${notesText}` : ''}
+${hasImage ? '\nSynthesize directly from the attached photo of notes.' : ''}`;
+
+                const parts = [{ text: prompt }];
+                if (hasImage) {
+                    parts.push({ inlineData: { mimeType: state.uploadedImageMimeType, data: state.uploadedImageBase64 } });
+                }
+
+                const raw = await callGeminiAPI({
+                    contents: [{ role: 'user', parts }],
+                    generationConfig: { responseMimeType: "application/json" }
+                });
+                parsed = extractJsonSafely(raw);
+            }
+
+            if (!parsed?.sections?.length) {
+                parsed = {
+                    title: `${state.examType} • ${customTopic || subject} Rapid Briefing`,
+                    sections: [
+                        {
+                            heading: "1. Core Rules & Must-Know Formulas",
+                            bullets: [
+                                "Identify what the question actually asks for (e.g., 2x + 1 vs. x) before solving.",
+                                "Linear slope m = (y₂ - y₁) / (x₂ - x₁); Vertex form: y = a(x - h)² + k.",
+                                "Eliminate answers with extreme language ('always', 'never', 'completely') on reading passages."
+                            ]
+                        },
+                        {
+                            heading: "2. High-Frequency Tested Concepts",
+                            bullets: [
+                                customTopic ? `Primary Unit Focus: ${customTopic}` : `Core ${subject} foundational principles and data interpretation.`,
+                                "Cause-and-effect relationships, rate of change, and experimental control variables.",
+                                notesText ? "Synthesized directly from your uploaded study notes." : "Standardized exam distractor patterns and pacing checkpoints."
+                            ]
+                        },
+                        {
+                            heading: "3. Common Exam Traps to Avoid",
+                            bullets: [
+                                "Sign errors when distributing negatives across parentheses.",
+                                "Confusing correlation with causation in paired data tables.",
+                                "Spending more than 90 seconds on a single question—flag, guess, and return."
+                            ]
+                        },
+                        {
+                            heading: "4. 30-Second Execution Strategy",
+                            bullets: [
+                                "Read the final question stem first on long passages or word problems.",
+                                "Plug answer choices back into equations when algebra gets messy.",
+                                "Verify units (minutes vs. hours, % vs. decimal) before locking in your answer."
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            state.cheatSheet = parsed;
+            document.getElementById('cs-title').textContent = parsed.title || `${state.examType} ${subject} Guide`;
+            const container = document.getElementById('cs-content');
+            container.innerHTML = '';
+
+            const accentColors = ['border-indigo-500', 'border-emerald-500', 'border-amber-500', 'border-violet-500'];
+
+            parsed.sections.forEach((sec, idx) => {
+                const card = document.createElement('div');
+                card.className = `p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 border-t-4 ${accentColors[idx % accentColors.length]} space-y-2.5`;
+                const bulletsHtml = sec.bullets.map(b => `<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"><span class="text-indigo-500 font-bold mt-0.5">▪</span><span>${escapeHtml(b)}</span></li>`).join('');
+                card.innerHTML = `
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(sec.heading)}</h3>
+                    <ul class="space-y-2">${bulletsHtml}</ul>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('cs-empty-state').classList.add('hidden');
+            document.getElementById('cs-workspace').classList.remove('hidden');
+        }
+
+        function copyCheatSheet() {
+            if (!state.cheatSheet) return;
+            let text = `${state.cheatSheet.title}\n\n`;
+            state.cheatSheet.sections.forEach(s => {
+                text += `=== ${s.heading} ===\n`;
+                s.bullets.forEach(b => text += `- ${b}\n`);
+                text += '\n';
+            });
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('1-Page Study Guide copied to clipboard!', 'success');
+        }
+
+        // =========================================================================
+        // ADMIN PORTAL LOGIC (AUTH, ANALYTICS, CUSTOM QUESTIONS, ANNOUNCEMENTS)
+        // =========================================================================
+        function openAdminPortal() {
+            if (state.isAdminAuthenticated) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-feedback').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('admin-pin-input').focus(), 50);
+            }
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function submitAdminPin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === state.admin.pin) {
+                state.isAdminAuthenticated = true;
+                closeAdminLogin();
+                openAdminDashboard();
+                showToast('Welcome back, Admin!', 'success');
+            } else {
+                document.getElementById('admin-pin-feedback').classList.remove('hidden');
+            }
+        }
+
+        function lockAdminPortal() {
+            state.isAdminAuthenticated = false;
+            closeAdminDashboard();
+            showToast('Admin Portal locked.', 'info');
+        }
+
+        function openAdminDashboard() {
+            refreshAdminDashboardData();
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tabName) {
+            ['overview', 'questions', 'announcements', 'settings'].forEach(t => {
+                document.getElementById(`admin-view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`admin-tab-btn-${t}`);
+                btn.classList.remove('border-indigo-500', 'text-indigo-500', 'font-bold');
+                btn.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
+            });
+
+            document.getElementById(`admin-view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`admin-tab-btn-${tabName}`);
+            activeBtn.classList.add('border-indigo-500', 'text-indigo-500', 'font-bold');
+            activeBtn.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
+        }
+
+        function refreshAdminDashboardData() {
+            const totalQ = state.stats.total || 0;
+            const correctQ = state.stats.correct || 0;
+            const acc = totalQ > 0 ? Math.round((correctQ / totalQ) * 100) : 0;
+
+            document.getElementById('adm-stat-quizzes').textContent = state.stats.quizzesCompleted || 0;
+            document.getElementById('adm-stat-questions').textContent = totalQ;
+            document.getElementById('adm-stat-accuracy').textContent = `${acc}%`;
+            document.getElementById('adm-stat-custom').textContent = state.admin.customQuestions.length;
+            document.getElementById('admin-q-count-badge').textContent = state.admin.customQuestions.length;
+
+            // Subject performance bars
+            const barsContainer = document.getElementById('adm-subject-bars');
+            const subjects = Object.entries(state.stats.subjects || {});
+            if (subjects.length === 0) {
+                barsContainer.innerHTML = '<p class="text-slate-500 italic">No student quiz data recorded yet.</p>';
+            } else {
+                barsContainer.innerHTML = subjects.map(([subj, d]) => {
+                    const pct = Math.round((d.correct / d.total) * 100);
+                    return `
+                        <div class="space-y-1">
+                            <div class="flex justify-between font-semibold">
+                                <span class="truncate pr-2">${escapeHtml(subj)}</span>
+                                <span class="font-mono">${pct}% (${d.correct}/${d.total})</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                <div class="h-full ${pct >= 75 ? 'bg-emerald-500' : 'bg-indigo-500'}" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Activity log
+            const logContainer = document.getElementById('adm-activity-log');
+            if (!state.stats.activityLog || state.stats.activityLog.length === 0) {
+                logContainer.innerHTML = '<p class="text-slate-500 italic">Completed practice tests appear here.</p>';
+            } else {
+                logContainer.innerHTML = state.stats.activityLog.map(item => `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <div>
+                            <span class="font-bold text-indigo-500">${escapeHtml(item.exam)}</span> • <span>${escapeHtml(item.subject)}</span>
+                            <div class="text-[10px] text-slate-400">${escapeHtml(item.timestamp)}</div>
+                        </div>
+                        <span class="font-mono font-bold text-emerald-500">${escapeHtml(item.score)}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Populate Custom Questions list
+            renderAdminCustomQuestionsList();
+
+            // Populate Announcements & Settings fields
+            document.getElementById('adm-announcement-input').value = state.admin.announcement.text || '';
+            document.getElementById('adm-countdown-label').value = state.admin.announcement.label || '';
+            document.getElementById('adm-countdown-date').value = state.admin.announcement.date || '';
+            document.getElementById('adm-api-key-input').value = state.admin.customApiKey || '';
+        }
+
+        function saveAdminQuestion(e) {
+            e.preventDefault();
+            const editId = document.getElementById('adm-edit-q-id').value;
+            const questionObj = {
+                id: editId || 'cq_' + Date.now(),
+                exam: document.getElementById('adm-q-exam').value,
+                subject: document.getElementById('adm-q-subject').value,
+                concept: document.getElementById('adm-q-concept').value.trim(),
+                passage: "",
+                question: document.getElementById('adm-q-stem').value.trim(),
+                options: [
+                    document.getElementById('adm-q-opt0').value.trim(),
+                    document.getElementById('adm-q-opt1').value.trim(),
+                    document.getElementById('adm-q-opt2').value.trim(),
+                    document.getElementById('adm-q-opt3').value.trim()
+                ],
+                correctIndex: parseInt(document.getElementById('adm-q-correct').value, 10),
+                hint: document.getElementById('adm-q-hint').value.trim(),
+                explanation: document.getElementById('adm-q-explanation').value.trim()
+            };
+
+            if (editId) {
+                const idx = state.admin.customQuestions.findIndex(q => q.id === editId);
+                if (idx !== -1) state.admin.customQuestions[idx] = questionObj;
+            } else {
+                state.admin.customQuestions.unshift(questionObj);
+            }
+
+            localStorage.setItem('apex_admin_questions', JSON.stringify(state.admin.customQuestions));
+            resetAdminQuestionForm();
+            refreshAdminDashboardData();
+            showToast('Custom question saved to bank!', 'success');
+        }
+
+        function editAdminQuestion(id) {
+            const q = state.admin.customQuestions.find(item => item.id === id);
+            if (!q) return;
+            document.getElementById('adm-edit-q-id').value = q.id;
+            document.getElementById('adm-q-form-title').innerHTML = '<i class="fa-solid fa-pen text-amber-500"></i> Editing Custom Question';
+            document.getElementById('adm-q-exam').value = q.exam;
+            document.getElementById('adm-q-subject').value = q.subject;
+            document.getElementById('adm-q-concept').value = q.concept;
+            document.getElementById('adm-q-stem').value = q.question;
+            document.getElementById('adm-q-opt0').value = q.options[0];
+            document.getElementById('adm-q-opt1').value = q.options[1];
+            document.getElementById('adm-q-opt2').value = q.options[2];
+            document.getElementById('adm-q-opt3').value = q.options[3];
+            document.getElementById('adm-q-correct').value = String(q.correctIndex);
+            document.getElementById('adm-q-hint').value = q.hint;
+            document.getElementById('adm-q-explanation').value = q.explanation;
+        }
+
+        function deleteAdminQuestion(id) {
+            state.admin.customQuestions = state.admin.customQuestions.filter(q => q.id !== id);
+            localStorage.setItem('apex_admin_questions', JSON.stringify(state.admin.customQuestions));
+            refreshAdminDashboardData();
+            showToast('Question removed from bank.', 'info');
+        }
+
+        function resetAdminQuestionForm() {
+            document.getElementById('adm-question-form').reset();
+            document.getElementById('adm-edit-q-id').value = '';
+            document.getElementById('adm-q-form-title').innerHTML = '<i class="fa-solid fa-plus-circle text-indigo-500"></i> Add Custom Exam Question';
+        }
+
+        function renderAdminCustomQuestionsList() {
+            const container = document.getElementById('adm-custom-questions-list');
+            if (state.admin.customQuestions.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500 italic p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">No custom questions added yet. Create one above to inject it into student practice sessions.</p>';
+                return;
+            }
+            const letters = ['A', 'B', 'C', 'D'];
+            container.innerHTML = state.admin.customQuestions.map(q => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-500 font-bold">${escapeHtml(q.exam)}</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-semibold">${escapeHtml(q.subject)}</span>
+                            <span class="text-slate-400">• ${escapeHtml(q.concept)}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold">${escapeHtml(q.question)}</p>
+                        <p class="text-[11px] text-emerald-500 font-medium">Correct: ${letters[q.correctIndex]}) ${escapeHtml(q.options[q.correctIndex])}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editAdminQuestion('${q.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-indigo-500/20 text-xs font-semibold">Edit</button>
+                        <button onclick="deleteAdminQuestion('${q.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500/25 text-xs font-semibold">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportCustomQuestionsJson() {
+            const blob = new Blob([JSON.stringify(state.admin.customQuestions, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'apex_prep_question_bank.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Question bank exported as JSON!', 'success');
+        }
+
+        function importCustomQuestionsJson(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        state.admin.customQuestions = [...imported, ...state.admin.customQuestions];
+                        localStorage.setItem('apex_admin_questions', JSON.stringify(state.admin.customQuestions));
+                        refreshAdminDashboardData();
+                        showToast(`Imported ${imported.length} questions!`, 'success');
+                    }
+                } catch (_) {
+                    showToast('Could not parse JSON file.', 'info');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function saveAnnouncementSettings() {
+            state.admin.announcement = {
+                text: document.getElementById('adm-announcement-input').value.trim(),
+                label: document.getElementById('adm-countdown-label').value.trim(),
+                date: document.getElementById('adm-countdown-date').value
+            };
+            localStorage.setItem('apex_admin_announcement', JSON.stringify(state.admin.announcement));
+            renderLiveAnnouncementBanner();
+            showToast('Live announcement updated!', 'success');
+        }
+
+        function clearAnnouncementSettings() {
+            state.admin.announcement = { text: '', label: '', date: '' };
+            localStorage.setItem('apex_admin_announcement', JSON.stringify(state.admin.announcement));
+            document.getElementById('adm-announcement-input').value = '';
+            document.getElementById('adm-countdown-label').value = '';
+            document.getElementById('adm-countdown-date').value = '';
+            renderLiveAnnouncementBanner();
+            showToast('Announcement banner cleared.', 'info');
+        }
+
+        function renderLiveAnnouncementBanner() {
+            const bar = document.getElementById('live-announcement-bar');
+            const textEl = document.getElementById('live-announcement-text');
+            const cdBadge = document.getElementById('live-countdown-badge');
+            const cdText = document.getElementById('live-countdown-text');
+
+            const { text, label, date } = state.admin.announcement;
+            if (!text && !date) {
+                bar.classList.add('hidden');
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            textEl.textContent = text || `${label || 'Target Exam'} Countdown Active`;
+
+            if (date) {
+                const target = new Date(date + 'T08:00:00');
+                const diffDays = Math.max(0, Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24)));
+                cdText.textContent = `${label || 'Exam'}: ${diffDays}d left`;
+                cdBadge.classList.remove('hidden');
+                cdBadge.classList.add('flex');
+            } else {
+                cdBadge.classList.add('hidden');
+                cdBadge.classList.remove('flex');
+            }
+        }
+
+        function saveAdminApiKey() {
+            const key = document.getElementById('adm-api-key-input').value.trim();
+            state.admin.customApiKey = key;
+            localStorage.setItem('apex_admin_apikey', key);
+            showToast('API key saved securely in browser storage.', 'success');
+        }
+
+        function clearAdminApiKey() {
+            state.admin.customApiKey = '';
+            localStorage.removeItem('apex_admin_apikey');
+            document.getElementById('adm-api-key-input').value = '';
+            showToast('Custom API key cleared.', 'info');
+        }
+
+        function updateAdminPin() {
+            const newPin = document.getElementById('adm-new-pin-input').value.trim();
+            if (newPin.length < 4) {
+                showToast('Please enter a PIN with at least 4 characters.', 'info');
+                return;
+            }
+            state.admin.pin = newPin;
+            localStorage.setItem('apex_admin_pin', newPin);
+            document.getElementById('adm-new-pin-input').value = '';
+            showToast('Admin PIN updated!', 'success');
+        }
+
+        function resetAllAdminAnalytics() {
+            resetStats();
+            refreshAdminDashboardData();
+        }
+
+        // =========================================================================
+        // PERSISTENT MASTERY TRACKER & UTILITIES
+        // =========================================================================
+        function recordQuestionStat(subject, isCorrect) {
+            state.stats.total++;
+            if (isCorrect) state.stats.correct++;
+            if (!state.stats.subjects[subject]) {
+                state.stats.subjects[subject] = { total: 0, correct: 0 };
+            }
+            state.stats.subjects[subject].total++;
+            if (isCorrect) state.stats.subjects[subject].correct++;
+
+            localStorage.setItem('apex_prep_stats', JSON.stringify(state.stats));
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            const pct = state.stats.total > 0 ? Math.round((state.stats.correct / state.stats.total) * 100) : 0;
+            document.getElementById('header-accuracy').textContent = `${pct}% Mastery`;
+            document.getElementById('mobile-accuracy').textContent = `${pct}% Mastery`;
+            document.getElementById('modal-total-q').textContent = state.stats.total;
+            document.getElementById('modal-acc-pct').textContent = `${pct}%`;
+
+            const list = document.getElementById('modal-subject-list');
+            const entries = Object.entries(state.stats.subjects);
+            if (entries.length === 0) {
+                list.innerHTML = '<p class="text-slate-500 italic">Answer practice questions to build your subject profile.</p>';
+            } else {
+                list.innerHTML = entries.map(([subj, data]) => {
+                    const sPct = Math.round((data.correct / data.total) * 100);
+                    return `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <span class="font-semibold truncate pr-2">${escapeHtml(subj)}</span>
+                            <span class="font-mono font-bold ${sPct >= 75 ? 'text-emerald-500' : 'text-amber-500'}">${sPct}% (${data.correct}/${data.total})</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function toggleStatsModal() {
+            document.getElementById('stats-modal').classList.toggle('hidden');
+        }
+
+        function resetStats() {
+            state.stats = { total: 0, correct: 0, quizzesCompleted: 0, subjects: {}, activityLog: [] };
+            localStorage.setItem('apex_prep_stats', JSON.stringify(state.stats));
+            updateStatsUI();
+            showToast('Mastery stats reset.', 'info');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatTextWithLineBreaks(str) {
+            return escapeHtml(str).replace(/\n/g, '<br>');
+        }
+    </script>
+</body>
+</html>
